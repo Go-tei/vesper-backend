@@ -3,6 +3,9 @@ spring:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
+    hikari:
+      # Give the pool a bounded window to retry an interrupted initial handshake.
+      initialization-fail-timeout: 15000
 
 app:
   cookie:
