@@ -8,8 +8,9 @@ RUN apk add --no-cache openjdk21-jdk ca-certificates curl \
 
 FROM alpine:3.23
 WORKDIR /app
+# Render secret files are readable by group 1000 inside Docker services.
 RUN apk add --no-cache openjdk21-jre-headless ca-certificates \
-    && addgroup -S vesper \
+    && addgroup -S -g 1000 vesper \
     && adduser -S -G vesper vesper
 COPY --from=build --chown=vesper:vesper /build/target/vesper-backend.jar app.jar
 USER vesper
