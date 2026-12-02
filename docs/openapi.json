@@ -1,0 +1,2774 @@
+{
+  "components": {
+    "schemas": {
+      "AddressInput": {
+        "properties": {
+          "apartment": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string"
+          },
+          "commune": {
+            "example": "Santiago",
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "number": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string"
+          },
+          "postalCode": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string"
+          },
+          "region": {
+            "example": "Metropolitana",
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "street": {
+            "example": "Av. Ejemplo 123",
+            "maxLength": 180,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "commune",
+          "region",
+          "street"
+        ],
+        "type": "object"
+      },
+      "AddressView": {
+        "properties": {
+          "apartment": {
+            "type": "string"
+          },
+          "commune": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "number": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AdminUserRequest": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "address": {
+            "$ref": "#/components/schemas/AddressInput"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "minLength": 0,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 72,
+            "minLength": 0,
+            "type": "string",
+            "writeOnly": true
+          },
+          "phone": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "ADMIN",
+              "CUSTOMER"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "email",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      },
+      "ApiError": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "fieldErrors": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "CartLine": {
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "productId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "unitPrice": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "CartView": {
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CartLine"
+            },
+            "type": "array"
+          },
+          "subtotal": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "CategoryRequest": {
+        "properties": {
+          "description": {
+            "example": "Poleras de la colección VESPER.",
+            "maxLength": 500,
+            "minLength": 0,
+            "type": "string"
+          },
+          "name": {
+            "example": "Polera",
+            "maxLength": 60,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CategoryStock": {
+        "properties": {
+          "categoryId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "productCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "unitsInStock": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "CategoryView": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CheckoutRequest": {
+        "properties": {
+          "address": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
+          },
+          "commune": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
+          },
+          "deliveryMethod": {
+            "enum": [
+              "PICKUP",
+              "SHIPPING"
+            ],
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 150,
+            "minLength": 0,
+            "type": "string"
+          },
+          "items": {
+            "description": "Required for visitors. Authenticated checkout uses the stored cart.",
+            "items": {
+              "$ref": "#/components/schemas/LineRequest"
+            },
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 3,
+            "type": "string"
+          },
+          "paymentOutcome": {
+            "enum": [
+              "APPROVED",
+              "REJECTED"
+            ],
+            "type": "string"
+          },
+          "phone": {
+            "minLength": 1,
+            "pattern": "\\+?[0-9 ()-]{8,20}",
+            "type": "string"
+          },
+          "region": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "deliveryMethod",
+          "email",
+          "name",
+          "paymentOutcome",
+          "phone"
+        ],
+        "type": "object"
+      },
+      "CheckoutResult": {
+        "properties": {
+          "order": {
+            "$ref": "#/components/schemas/OrderView"
+          },
+          "paymentStatus": {
+            "enum": [
+              "APPROVED",
+              "REJECTED"
+            ],
+            "type": "string"
+          },
+          "receiptToken": {
+            "description": "Receipt capability provided only for an approved visitor checkout",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ContactReceipt": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "NEW",
+              "IN_PROGRESS",
+              "RESOLVED"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ContactRequest": {
+        "properties": {
+          "email": {
+            "example": "camila@example.com",
+            "format": "email",
+            "maxLength": 254,
+            "minLength": 0,
+            "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+            "type": "string"
+          },
+          "message": {
+            "example": "¿Cuándo volverá a estar disponible la polera?",
+            "maxLength": 2000,
+            "minLength": 10,
+            "type": "string"
+          },
+          "name": {
+            "example": "Camila Soto",
+            "maxLength": 100,
+            "minLength": 3,
+            "type": "string"
+          },
+          "subject": {
+            "example": "Tallas y stock",
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "message",
+          "name",
+          "subject"
+        ],
+        "type": "object"
+      },
+      "ContactStatusRequest": {
+        "properties": {
+          "status": {
+            "enum": [
+              "NEW",
+              "IN_PROGRESS",
+              "RESOLVED"
+            ],
+            "example": "IN_PROGRESS",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "ContactView": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "NEW",
+              "IN_PROGRESS",
+              "RESOLVED"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CustomerView": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "commune": {
+            "type": "string"
+          },
+          "deliveryMethod": {
+            "enum": [
+              "PICKUP",
+              "SHIPPING"
+            ],
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Dashboard": {
+        "properties": {
+          "criticalStockCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "orderCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "productCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "recentOrders": {
+            "items": {
+              "$ref": "#/components/schemas/OrderView"
+            },
+            "type": "array"
+          },
+          "totalSales": {
+            "type": "number"
+          },
+          "userCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "LineRequest": {
+        "properties": {
+          "productId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "quantity": {
+            "format": "int32",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "example": "cliente@example.com",
+            "format": "email",
+            "maxLength": 254,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 72,
+            "minLength": 0,
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object"
+      },
+      "MergeRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LineRequest"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "OrderLine": {
+        "properties": {
+          "productId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "quantity": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "unitPrice": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "OrderView": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerView"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            },
+            "type": "array"
+          },
+          "paymentStatus": {
+            "enum": [
+              "APPROVED",
+              "REJECTED"
+            ],
+            "type": "string"
+          },
+          "shippingCost": {
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "CONFIRMED",
+              "PROCESSING",
+              "READY",
+              "SHIPPED",
+              "DELIVERED"
+            ],
+            "type": "string"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "userId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ProductRequest": {
+        "properties": {
+          "categoryId": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": {
+            "example": "Polera gráfica de la colección urbana.",
+            "maxLength": 1000,
+            "minLength": 10,
+            "type": "string"
+          },
+          "discount": {
+            "example": 15,
+            "format": "int32",
+            "maximum": 90,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "imageUrl": {
+            "example": "assets/img/psycho-tee-real.png",
+            "maxLength": 1000,
+            "minLength": 0,
+            "pattern": "^(?:assets/img/[A-Za-z0-9_][A-Za-z0-9_.-]*|https://[^\\s]+)$",
+            "type": "string"
+          },
+          "name": {
+            "example": "Polera Neo Noir",
+            "maxLength": 120,
+            "minLength": 3,
+            "type": "string"
+          },
+          "price": {
+            "example": 25990,
+            "maximum": 10000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "stock": {
+            "example": 12,
+            "format": "int32",
+            "maximum": 100000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "categoryId",
+          "description",
+          "discount",
+          "imageUrl",
+          "name",
+          "price",
+          "stock"
+        ],
+        "type": "object"
+      },
+      "ProductSales": {
+        "properties": {
+          "productId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "totalSales": {
+            "type": "number"
+          },
+          "unitsSold": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ProductView": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "category": {
+            "type": "string"
+          },
+          "categoryId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "discount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "effectivePrice": {
+            "type": "number"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "stock": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ProfileRequest": {
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/AddressInput"
+          },
+          "currentPassword": {
+            "maxLength": 72,
+            "minLength": 0,
+            "type": "string",
+            "writeOnly": true
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "minLength": 0,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 72,
+            "minLength": 0,
+            "type": "string",
+            "writeOnly": true
+          },
+          "phone": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "name"
+        ],
+        "type": "object"
+      },
+      "QuantityRequest": {
+        "properties": {
+          "quantity": {
+            "format": "int32",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "RegisterRequest": {
+        "properties": {
+          "email": {
+            "example": "cliente@example.com",
+            "format": "email",
+            "maxLength": 254,
+            "minLength": 0,
+            "type": "string"
+          },
+          "name": {
+            "example": "Nombre Ejemplo",
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 72,
+            "minLength": 8,
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "name",
+          "password"
+        ],
+        "type": "object"
+      },
+      "SalesReport": {
+        "properties": {
+          "orderCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "topProducts": {
+            "items": {
+              "$ref": "#/components/schemas/ProductSales"
+            },
+            "type": "array"
+          },
+          "totalSales": {
+            "type": "number"
+          },
+          "unitsSold": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "SessionResponse": {
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserView"
+          }
+        },
+        "type": "object"
+      },
+      "StatusRequest": {
+        "properties": {
+          "status": {
+            "enum": [
+              "CONFIRMED",
+              "PROCESSING",
+              "READY",
+              "SHIPPED",
+              "DELIVERED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "StockReport": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryStock"
+            },
+            "type": "array"
+          },
+          "criticalProducts": {
+            "items": {
+              "$ref": "#/components/schemas/ProductView"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "UserView": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "address": {
+            "$ref": "#/components/schemas/AddressView"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "ADMIN",
+              "CUSTOMER"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "API de la tienda VESPER. El pago y el comprobante son simulaciones académicas. Los endpoints de sesión requieren X-Vesper-CSRF: 1. Usa Authorize con el accessToken obtenido en el login.",
+    "title": "VESPER API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/admin/contact": {
+      "get": {
+        "description": "Requiere rol ADMIN.",
+        "operationId": "list_4",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ContactView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Consultas ordenadas de la más reciente a la más antigua"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ContactView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ContactView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Rol insuficiente"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Consultar la bandeja de contacto",
+        "tags": [
+          "Contacto"
+        ]
+      }
+    },
+    "/api/admin/contact/{id}/status": {
+      "patch": {
+        "description": "Requiere rol ADMIN.",
+        "operationId": "update_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactView"
+                }
+              }
+            },
+            "description": "Consulta actualizada"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactView"
+                }
+              }
+            },
+            "description": "Estado inválido"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactView"
+                }
+              }
+            },
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactView"
+                }
+              }
+            },
+            "description": "Rol insuficiente"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactView"
+                }
+              }
+            },
+            "description": "Consulta inexistente"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Actualizar el estado de una consulta",
+        "tags": [
+          "Contacto"
+        ]
+      }
+    },
+    "/api/admin/dashboard": {
+      "get": {
+        "operationId": "dashboard",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Consulta los totales y pedidos recientes del panel (ADMIN)",
+        "tags": [
+          "Reportes"
+        ]
+      }
+    },
+    "/api/admin/orders": {
+      "get": {
+        "operationId": "list_3",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Lista los pedidos aprobados para el rol ADMIN",
+        "tags": [
+          "Pedidos"
+        ]
+      }
+    },
+    "/api/admin/orders/{id}/status": {
+      "patch": {
+        "description": "CONFIRMED → PROCESSING → READY (retiro) o SHIPPED (despacho) → DELIVERED.",
+        "operationId": "changeStatus",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderView"
+                }
+              }
+            },
+            "description": "Pedido actualizado"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderView"
+                }
+              }
+            },
+            "description": "Rol insuficiente"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderView"
+                }
+              }
+            },
+            "description": "Pedido no encontrado"
+          },
+          "409": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderView"
+                }
+              }
+            },
+            "description": "Transición no permitida"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Actualiza el estado de entrega con rol ADMIN",
+        "tags": [
+          "Pedidos"
+        ]
+      }
+    },
+    "/api/admin/reports/sales": {
+      "get": {
+        "operationId": "sales",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesReport"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Resume ventas aprobadas y unidades vendidas (ADMIN)",
+        "tags": [
+          "Reportes"
+        ]
+      }
+    },
+    "/api/admin/reports/stock": {
+      "get": {
+        "operationId": "stock",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockReport"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Consulta inventario por categoría y stock crítico de hasta cinco unidades (ADMIN)",
+        "tags": [
+          "Reportes"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "login",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "vesper_refresh",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Vesper-CSRF",
+            "required": true,
+            "schema": {
+              "example": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            },
+            "description": "Sesión iniciada."
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Credenciales incorrectas o cuenta inactiva."
+          }
+        },
+        "summary": "Inicia sesión con correo y contraseña",
+        "tags": [
+          "auth-controller"
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "vesper_refresh",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Vesper-CSRF",
+            "required": true,
+            "schema": {
+              "example": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sesión cerrada."
+          }
+        },
+        "summary": "Revoca la sesión y elimina la cookie",
+        "tags": [
+          "auth-controller"
+        ]
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Devuelve la cuenta autenticada",
+        "tags": [
+          "auth-controller"
+        ]
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "operationId": "refresh",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "vesper_refresh",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Vesper-CSRF",
+            "required": true,
+            "schema": {
+              "example": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            },
+            "description": "Sesión renovada."
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "La sesión expiró, fue revocada o falta la cookie."
+          }
+        },
+        "summary": "Renueva la sesión y rota su cookie HttpOnly",
+        "tags": [
+          "auth-controller"
+        ]
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "operationId": "register",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "vesper_refresh",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Vesper-CSRF",
+            "required": true,
+            "schema": {
+              "example": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            },
+            "description": "Cuenta cliente creada y sesión abierta."
+          },
+          "409": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Ya existe una cuenta con este correo."
+          }
+        },
+        "summary": "Registra un cliente y abre su sesión",
+        "tags": [
+          "auth-controller"
+        ]
+      }
+    },
+    "/api/cart": {
+      "delete": {
+        "operationId": "clear",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Vacía el carrito de la cuenta actual",
+        "tags": [
+          "Carrito"
+        ]
+      },
+      "get": {
+        "operationId": "get_4",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Consulta el carrito de la cuenta actual",
+        "tags": [
+          "Carrito"
+        ]
+      }
+    },
+    "/api/cart/items": {
+      "post": {
+        "operationId": "add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Agrega unidades al carrito",
+        "tags": [
+          "Carrito"
+        ]
+      }
+    },
+    "/api/cart/items/{productId}": {
+      "delete": {
+        "operationId": "remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Elimina un producto del carrito",
+        "tags": [
+          "Carrito"
+        ]
+      },
+      "put": {
+        "operationId": "change",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Fija la cantidad de un producto del carrito",
+        "tags": [
+          "Carrito"
+        ]
+      }
+    },
+    "/api/cart/merge": {
+      "post": {
+        "description": "Si el mismo producto está en ambos carritos, conserva la mayor cantidad. Repetir la integración con las mismas líneas no las duplica.",
+        "operationId": "merge",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Integra un carrito visitante",
+        "tags": [
+          "Carrito"
+        ]
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "operationId": "list_2",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Categorías activas"
+          }
+        },
+        "summary": "Consultar categorías activas",
+        "tags": [
+          "Categorías"
+        ]
+      },
+      "post": {
+        "description": "Requiere rol ADMIN.",
+        "operationId": "create_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Categoría creada"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Datos de categoría inválidos"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Rol insuficiente"
+          },
+          "409": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Nombre de categoría duplicado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Crear una categoría",
+        "tags": [
+          "Categorías"
+        ]
+      }
+    },
+    "/api/categories/{id}": {
+      "delete": {
+        "description": "Requiere rol ADMIN.",
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Categoría retirada"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Rol insuficiente"
+          },
+          "404": {
+            "description": "Categoría inexistente o inactiva"
+          },
+          "409": {
+            "description": "La categoría contiene productos activos"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Retirar una categoría",
+        "tags": [
+          "Categorías"
+        ]
+      },
+      "get": {
+        "operationId": "get_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Detalle de la categoría"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Categoría inexistente o inactiva"
+          }
+        },
+        "summary": "Consultar una categoría",
+        "tags": [
+          "Categorías"
+        ]
+      },
+      "put": {
+        "description": "Requiere rol ADMIN.",
+        "operationId": "update_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Categoría actualizada"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Datos de categoría inválidos"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Rol insuficiente"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Categoría inexistente o inactiva"
+          },
+          "409": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryView"
+                }
+              }
+            },
+            "description": "Nombre de categoría duplicado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Actualizar una categoría",
+        "tags": [
+          "Categorías"
+        ]
+      }
+    },
+    "/api/contact": {
+      "post": {
+        "description": "Guarda el mensaje en la bandeja de la tienda.",
+        "operationId": "submit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactReceipt"
+                }
+              }
+            },
+            "description": "Consulta recibida"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactReceipt"
+                }
+              }
+            },
+            "description": "Datos de contacto inválidos"
+          }
+        },
+        "summary": "Registrar una consulta",
+        "tags": [
+          "Contacto"
+        ]
+      }
+    },
+    "/api/orders": {
+      "post": {
+        "description": "Acepta Bearer JWT para usar el carrito de la cuenta. Un visitante envía sus líneas. El servidor determina precios, disponibilidad y costo de entrega.",
+        "operationId": "checkout",
+        "parameters": [
+          {
+            "description": "UUID aleatorio v4. Reutilizar al reintentar la misma solicitud.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResult"
+                }
+              }
+            },
+            "description": "Rechazo simulado sin pedido"
+          },
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResult"
+                }
+              }
+            },
+            "description": "Aprobación con pedido y comprobante"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResult"
+                }
+              }
+            },
+            "description": "Datos incompletos o inválidos"
+          },
+          "409": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResult"
+                }
+              }
+            },
+            "description": "Inventario insuficiente o clave ya utilizada para otros datos"
+          }
+        },
+        "summary": "Confirma una compra con pago académico",
+        "tags": [
+          "Pedidos"
+        ]
+      }
+    },
+    "/api/orders/me": {
+      "get": {
+        "operationId": "history",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Lista las compras propias",
+        "tags": [
+          "Pedidos"
+        ]
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "description": "Acceso para el propietario o un administrador con Bearer JWT, o con la cookie HttpOnly o el encabezado del comprobante visitante.",
+        "operationId": "get_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Receipt-Token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderView"
+                }
+              }
+            },
+            "description": "Comprobante"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderView"
+                }
+              }
+            },
+            "description": "Pedido inexistente o acceso no autorizado"
+          }
+        },
+        "summary": "Consulta un comprobante académico",
+        "tags": [
+          "Pedidos"
+        ]
+      }
+    },
+    "/api/products": {
+      "get": {
+        "description": "Lista productos activos por identificador ascendente.",
+        "operationId": "list_1",
+        "parameters": [
+          {
+            "description": "Texto en el nombre o la descripción",
+            "example": "noir",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 120,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Identificador de la categoría",
+            "example": 1,
+            "in": "query",
+            "name": "categoryId",
+            "required": false,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Nombre o slug de la categoría",
+            "example": "poleron",
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Con true busca con stock, con false busca agotados.",
+            "in": "query",
+            "name": "available",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Con true busca con descuento, con false busca a precio normal.",
+            "in": "query",
+            "name": "offers",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Catálogo filtrado"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Filtro inválido"
+          }
+        },
+        "summary": "Consultar productos",
+        "tags": [
+          "Productos"
+        ]
+      },
+      "post": {
+        "description": "Requiere rol ADMIN.",
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Producto creado"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Datos de producto inválidos"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Rol insuficiente"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Categoría inexistente o inactiva"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Crear un producto",
+        "tags": [
+          "Productos"
+        ]
+      }
+    },
+    "/api/products/{id}": {
+      "delete": {
+        "description": "Requiere rol ADMIN. Conserva el historial de ventas.",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Producto retirado"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Rol insuficiente"
+          },
+          "404": {
+            "description": "Producto inexistente o inactivo"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Retirar un producto",
+        "tags": [
+          "Productos"
+        ]
+      },
+      "get": {
+        "operationId": "get_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Detalle del producto"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Producto inexistente o inactivo"
+          }
+        },
+        "summary": "Consultar el detalle de un producto activo",
+        "tags": [
+          "Productos"
+        ]
+      },
+      "put": {
+        "description": "Requiere rol ADMIN.",
+        "operationId": "update_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Producto actualizado"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Datos de producto inválidos"
+          },
+          "401": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Rol insuficiente"
+          },
+          "404": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description": "Producto o categoría inexistente o inactiva"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Actualizar un producto",
+        "tags": [
+          "Productos"
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "description": "Rol ADMIN.",
+        "operationId": "list",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserView"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Lista las cuentas",
+        "tags": [
+          "user-controller"
+        ]
+      },
+      "post": {
+        "description": "Rol ADMIN.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Crea una cuenta con el rol autorizado",
+        "tags": [
+          "user-controller"
+        ]
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "operationId": "ownProfile",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Consulta tu propio perfil",
+        "tags": [
+          "user-controller"
+        ]
+      },
+      "put": {
+        "operationId": "ownUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Actualiza tus datos de perfil y dirección",
+        "tags": [
+          "user-controller"
+        ]
+      }
+    },
+    "/api/users/{id}": {
+      "delete": {
+        "description": "Rol ADMIN.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Desactiva una cuenta",
+        "tags": [
+          "user-controller"
+        ]
+      },
+      "get": {
+        "description": "Rol ADMIN.",
+        "operationId": "get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Consulta una cuenta por ID",
+        "tags": [
+          "user-controller"
+        ]
+      },
+      "put": {
+        "description": "Rol ADMIN.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Actualiza una cuenta y su estado",
+        "tags": [
+          "user-controller"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Categorías públicas y mantenimiento por administradores.",
+      "name": "Categorías"
+    },
+    {
+      "description": "Catálogo público y mantenimiento por administradores.",
+      "name": "Productos"
+    },
+    {
+      "description": "Recepción de consultas y seguimiento administrativo.",
+      "name": "Contacto"
+    }
+  ]
+}

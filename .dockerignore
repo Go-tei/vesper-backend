@@ -1,0 +1,10 @@
+.git
+.github
+.env*
+target
+artifacts
+*.pem
+*.key
+*.p12
+*.log
+docs

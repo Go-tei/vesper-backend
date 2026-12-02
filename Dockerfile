@@ -1,0 +1,18 @@
+FROM alpine:3.23 AS build
+WORKDIR /build
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
+COPY src/main ./src/main
+RUN apk add --no-cache openjdk21-jdk ca-certificates curl \
+    && ./mvnw -B -Dmaven.test.skip=true package
+
+FROM alpine:3.23
+WORKDIR /app
+RUN apk add --no-cache openjdk21-jre-headless ca-certificates \
+    && addgroup -S vesper \
+    && adduser -S -G vesper vesper
+COPY --from=build --chown=vesper:vesper /build/target/vesper-backend.jar app.jar
+USER vesper
+EXPOSE 8090
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=65.0 -XX:+ExitOnOutOfMemoryError"
+ENTRYPOINT ["java", "-jar", "app.jar"]
