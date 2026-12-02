@@ -1,0 +1,61 @@
+server:
+  port: ${PORT:8090}
+  forward-headers-strategy: none
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: vesper-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/vesper}
+    username: ${SPRING_DATASOURCE_USERNAME:vesper}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      schema: vesper
+      maximum-pool-size: ${DB_POOL_SIZE:4}
+      minimum-idle: 0
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: vesper
+        jdbc.time_zone: UTC
+  flyway:
+    default-schema: vesper
+    schemas: vesper
+    clean-disabled: true
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+      fail-on-numbers-for-enums: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    issuer: ${JWT_ISSUER:vesper}
+    access-ttl: ${JWT_ACCESS_TTL:10m}
+    refresh-ttl: ${JWT_REFRESH_TTL:14d}
+  receipt:
+    secret: ${RECEIPT_SECRET:${JWT_SECRET:}}
+  cookie:
+    secure: ${APP_COOKIE_SECURE:false}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
