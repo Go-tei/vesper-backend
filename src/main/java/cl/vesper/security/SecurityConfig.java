@@ -65,8 +65,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/swagger-ui.html", "/swagger-ui/**",
                                 "/v3/api-docs", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*",
-                                "/api/categories", "/api/categories/*").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/contact", "/api/orders").permitAll()
+                                "/api/categories", "/api/categories/*",
+                                "/api/shipping/starken/cities", "/api/shipping/starken/branches").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/contact", "/api/orders",
+                                "/api/shipping/starken/quote").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/orders/me").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/orders/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me", "/api/users/me").authenticated()
