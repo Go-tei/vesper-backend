@@ -12,27 +12,33 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserService {
+    private static final long ADMIN_MUTATION_LOCK = 0x5645535045524144L;
+
     private final UserRepository users;
     private final RoleRepository roles;
     private final AddressRepository addresses;
     private final RefreshTokenRepository refreshTokens;
     private final PasswordEncoder passwords;
     private final Validator validator;
+    private final JdbcTemplate jdbc;
 
     UserService(UserRepository users, RoleRepository roles, AddressRepository addresses,
-                RefreshTokenRepository refreshTokens, PasswordEncoder passwords, Validator validator) {
+                RefreshTokenRepository refreshTokens, PasswordEncoder passwords, Validator validator,
+                JdbcTemplate jdbc) {
         this.users = users;
         this.roles = roles;
         this.addresses = addresses;
         this.refreshTokens = refreshTokens;
         this.passwords = passwords;
         this.validator = validator;
+        this.jdbc = jdbc;
     }
 
     @Transactional(readOnly = true)
@@ -126,7 +132,7 @@ public class UserService {
         if (!validator.validate(request).isEmpty()) {
             throw new IllegalStateException("Configura ADMIN_EMAIL y ADMIN_PASSWORD con valores válidos.");
         }
-        roles.lockByName(RoleName.ADMIN).orElseThrow();
+        lockAdminMutations();
         if (!users.existsByEmail(normalizeEmail(email))) {
             createAccount(request.name(), request.email(), request.password(), RoleName.ADMIN, null, true);
         }
@@ -162,10 +168,15 @@ public class UserService {
 
     private void requireAdminMutation(long actorId) {
         // Serialize role changes before checking the caller and any administrator invariant.
-        roles.lockByName(RoleName.ADMIN).orElseThrow();
+        lockAdminMutations();
         if (users.findEffectiveRole(actorId).orElse(null) != RoleName.ADMIN) {
             throw ApiException.forbidden("Esta operación requiere una cuenta administradora activa.");
         }
+    }
+
+    private void lockAdminMutations() {
+        // Serialize changes across instances without needing write privileges on the roles table.
+        jdbc.query("SELECT pg_advisory_xact_lock(?)", (result, row) -> row, ADMIN_MUTATION_LOCK);
     }
 
     private void ensureAdminRetained(long actorId, UserAccount user, RoleName role, boolean active) {
