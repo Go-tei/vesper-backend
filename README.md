@@ -34,3 +34,9 @@ Para las pruebas que conectan PostgreSQL, crea una base independiente y establec
 - `src/main/resources/db/migration/` contiene las migraciones. `scripts/` contiene la preparación de roles y permisos de Supabase.
 - `Dockerfile` construye y arranca el JAR como usuario no privilegiado. `render.yaml` declara el servicio y su comprobación de salud.
 - El ZIP académico contiene también la [guía de despliegue](docs/despliegue.md), con TLS, Flyway, Render y Cloudflare. Usa las instrucciones del frontend para el proxy que conserva la sesión en el mismo origen.
+
+## Cotizaciones de Starken
+
+El checkout usa el servicio SOAP público de Starken para consultar localidades y cotizar un bulto embalado según origen, destino, peso (kg) y medidas (cm). La cotización es informativa y queda fuera del monto del pedido simulado. La API de VESPER solo consulta tarifas y disponibilidad, sin emitir una orden de flete.
+
+Para mostrar sucursales dentro de VESPER, configura `STARKEN_AGENCY_AUTHORIZATION` con el valor de `Authorization` asignado por Starken para su API de agencias. `STARKEN_AGENCY_URL` permite usar la URL HTTPS que corresponda al ambiente habilitado. El valor predeterminado apunta al endpoint de QA documentado en la guía de Emisión H2H. Si el listado no está habilitado, el checkout enlaza al mapa público de Starken.
